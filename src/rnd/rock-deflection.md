@@ -12,9 +12,9 @@ summaryShort: "A custom SDF velocity field that deflects flow around rocks and r
 
 ## 01. Inspiration
 
-이번 테스트는 매주 진행하는 FX 기술 스터디에서 읽은 Wētā의 [Lagrangian Wave 연구](https://www.wetafx.co.nz/assets/Uploads/PDFs/2020-Wave-Curves-Simulating-Lagrangian-water-waves-on-dynamically-deforming-surfaces.pdf)에서 출발했다. 장애물 주변의 물 흐름을 제어하는 방식이 특히 흥미로웠다. 이번에는 전체 Water Simulation을 재현하기보다, 간단한 Collision Object를 감싸며 흐르는 Custom Velocity Field를 직접 구성해 보고자 한다.
+이번 테스트는 매주 진행하는 FX 기술 스터디에서 읽은 Wētā의 Lagrangian Wave 연구를 다룬 [아티클](https://80.lv/articles/hypnotizing-fluid-simulation-based-on-w-t-s-research-on-lagrangian-waves)에서 출발했다. 장애물 주변의 물 흐름을 제어하는 방식이 특히 흥미로웠다. 이번에는 전체 Water Simulation을 재현하기보다, 간단한 Collision Object를 감싸며 흐르는 Custom Velocity Field를 직접 구성해 보고자 한다.
 
-This study started from Wētā’s [research on Lagrangian waves](https://www.wetafx.co.nz/assets/Uploads/PDFs/2020-Wave-Curves-Simulating-Lagrangian-water-waves-on-dynamically-deforming-surfaces.pdf), which I read as part of my weekly FX study. Rather than recreating a full water simulation, I set out to build a simple custom velocity field that flows around collision objects.
+This study started from an [article about Wētā’s research on Lagrangian waves](https://80.lv/articles/hypnotizing-fluid-simulation-based-on-w-t-s-research-on-lagrangian-waves), which I read as part of my weekly FX study. Rather than recreating a full water simulation, I set out to build a simple custom velocity field that flows around collision objects.
 
 단순한 2D 장애물에서 시작해 3D 공간과 다양한 형태의 장애물로 범위를 넓혔다. 확장하면서 먼저 장애물을 회피하는 흐름을 만들고, 이어서 장애물 후방의 흐름이 다시 복원되는 단계로 셋업을 발전시켜 나갔다.
 
