@@ -173,7 +173,7 @@ h1,h2,h3,p{margin:0}
 .section-rnd .section-head p{max-width:360px;font-size:16px}
 .gallery{perspective:1400px;perspective-origin:50% 40%}
 .gallery-row{display:flex;gap:16px;justify-content:center}
-.g-card{flex:1 1 0;min-width:0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;display:flex;flex-direction:column;color:var(--ink);
+.g-card{flex:1 1 0;min-width:0;max-width:260px;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;display:flex;flex-direction:column;color:var(--ink);
   position:relative;cursor:pointer;transform:perspective(1400px) rotateY(calc(var(--k) * -7deg + var(--gx) * 8deg * var(--motion) + var(--k) * var(--rnd-s) * 5deg * var(--motion))) translateY(calc(var(--k) * var(--k) * var(--rnd-s) * 6px * var(--motion))) rotateX(calc(var(--gy) * -4deg * var(--motion))) scale(calc(1 - var(--d) * .06));transition:transform .45s var(--ease),border-color .3s var(--ease)}
 .g-card:hover,.g-card:focus-visible{z-index:2;transform:perspective(1400px) scale(1.04);border-color:var(--line-2);color:var(--ink)}
 .card-art{display:block;height:150px;border-bottom:1px solid var(--line);opacity:.85}
