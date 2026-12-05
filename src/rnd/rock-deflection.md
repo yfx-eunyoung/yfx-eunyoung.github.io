@@ -239,3 +239,11 @@ This study explored the relationship between collision avoidance, flow recovery,
 이번 방식은 물리적으로 정확한 Fluid Simulation이 아니라 제어 가능한 Custom Velocity Field를 탐구하는 과정이었다. 향후 POP과 Pyro에 적용하여 실제 FX 작업에서의 활용 가능성을 살펴보고자 한다.
 
 The goal was not to reproduce a physically accurate fluid simulation, but to explore a controllable custom velocity field. In future studies, I would like to explore its application to POP and Pyro workflows.
+
+## 10. Example File
+
+이번 테스트에 사용한 Houdini 예제 파일이다. `01_BASE_FLOW`부터 `05_FINE_RESOLUTION` · `05_COARSE_RESOLUTION`까지, 글에서 다룬 각 단계의 셋업이 그대로 들어 있다.
+
+The Houdini example file used for these tests. It includes every stage covered in this note, from `01_BASE_FLOW` to `05_FINE_RESOLUTION` and `05_COARSE_RESOLUTION`.
+
+- [`YFX_Rock_Deflection_v03.hipnc`](./rock-deflection/YFX_Rock_Deflection_v03.hipnc) — Houdini 21.0.596 (Non-Commercial)
