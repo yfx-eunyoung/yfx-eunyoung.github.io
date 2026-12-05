@@ -12,35 +12,32 @@ summaryShort: "A custom SDF velocity field that deflects flow around rocks and r
 
 ## 01. Inspiration
 
-이번 테스트는 매주 진행하는 FX 기술 스터디에서 읽은 Wētā의 Lagrangian Wave 연구 관련 아티클에서 시작했다. 장애물 주변의 물의 흐름을 제어하는 방식이 흥미로웠다. 전체 Water Simulation을 재현하기보다는 간단한 Collision Object 주변을 감싸며 흐르는 Custom Velocity Field를 직접 만들어 보고 싶었다.
+이번 테스트는 매주 진행하는 FX 기술 스터디에서 읽은 Wētā의 [Lagrangian Wave 연구](https://www.wetafx.co.nz/assets/Uploads/PDFs/2020-Wave-Curves-Simulating-Lagrangian-water-waves-on-dynamically-deforming-surfaces.pdf)에서 출발했다. 장애물 주변의 물 흐름을 제어하는 방식이 특히 흥미로웠다. 이번에는 전체 Water Simulation을 재현하기보다, 간단한 Collision Object를 감싸며 흐르는 Custom Velocity Field를 직접 구성해 보고자 한다.
 
-This study started with an article about Wētā’s research on Lagrangian waves, which I read as part of my weekly FX study. Rather than recreating the entire water simulation, I wanted to build a simple custom velocity field around collision objects.
+This study started from Wētā’s [research on Lagrangian waves](https://www.wetafx.co.nz/assets/Uploads/PDFs/2020-Wave-Curves-Simulating-Lagrangian-water-waves-on-dynamically-deforming-surfaces.pdf), which I read as part of my weekly FX study. Rather than recreating a full water simulation, I set out to build a simple custom velocity field that flows around collision objects.
 
-단순한 2D 장애물에서 시작해 3D 공간과 다양한 형태의 장애물로 확장했다. 그 과정에서 장애물을 회피하는 것과 장애물 후방의 흐름을 복원하는 것이 서로 다른 문제라는 것을 발견했다.
+단순한 2D 장애물에서 시작해 3D 공간과 다양한 형태의 장애물로 범위를 넓혔다. 확장하면서 먼저 장애물을 회피하는 흐름을 만들고, 이어서 장애물 후방의 흐름이 다시 복원되는 단계로 셋업을 발전시켜 나갔다.
 
-Starting with a simple 2D obstacle and moving into 3D, I found that avoiding obstacles and recovering the flow behind them were two different problems.
+Starting from a simple 2D obstacle, I extended the setup into 3D with obstacles of different shapes. I developed it in stages: first steering the flow around the obstacles, then recovering the flow behind them.
 
 ## 02. Test Setup
 
-크기와 형태, 위치가 서로 다른 6개의 Rock Geometry를 생성했다.
+먼저 간단한 Collision Geometry 몇 개를 배치한 뒤, Velocity를 부여할 Point Field를 Box 형태로 구성했다.
 
-I created six rocks with different sizes, shapes and positions.
+I first placed a few simple collision objects, then built a box-shaped point field to carry the velocity.
 
-![Collision geometry and SOP network](./rock-deflection/images/collision.webp)
+<div class="img-row">
+<figure><img src="./rock-deflection/images/collision.webp" alt="Collision geometry and SOP network"><figcaption>Collision geometry and SOP network</figcaption></figure>
+<figure><img src="./rock-deflection/images/field.webp" alt="Point-based velocity field"><figcaption>Point-based velocity field</figcaption></figure>
+</div>
 
-*Collision geometry and SOP network*
+Field의 모든 Point에는 동일한 초기 Velocity를 부여했다.
 
-3D 공간에 Point를 배치하고 동일한 초기 Velocity를 부여했다.
-
-I distributed points throughout a 3D space and assigned a uniform initial velocity.
+Every point in the field starts with the same initial velocity.
 
 ```vex
 v@v = set(2, 0, 0);
 ```
-
-![Point-based velocity field](./rock-deflection/images/field.webp)
-
-*Point-based velocity field*
 
 실제 Fluid Solver 대신 SOP 기반 Particle Advection을 사용해 Velocity Field 자체의 영향을 관찰했다.
 
@@ -50,17 +47,9 @@ I used SOP-based particle advection rather than a fluid solver to isolate the ef
 
 `01_BASE_FLOW`
 
-Collision 처리를 하지 않은 기본 흐름이다. Particle은 +X 방향으로 이동하며 장애물 내부를 통과할 수 있다.
+먼저 Top View 기준으로, Collision 처리 없이 Particle이 +X 방향으로 이동하며 장애물을 그대로 통과하는 기본 셋업을 만들었다.
 
-Without collision handling, particles move along the positive X-axis and can pass through the rocks.
-
-![Base flow — particles passing through obstacles](./rock-deflection/images/base-result.webp)
-
-*Base flow — particles passing through obstacles*
-
-![Base flow node network](./rock-deflection/images/base-network.webp)
-
-*Base flow node network*
+As a baseline, I set up the flow in top view with no collision handling: particles travel along +X and pass straight through the rocks.
 
 ![SOP advection VEX](./rock-deflection/images/base-vex.webp)
 
@@ -138,9 +127,9 @@ if (dist > 0.0 && length(grad) > 0.0001)
 }
 ```
 
-초기에는 전체 Velocity를 표면에 투영하면서 Particle 정체가 발생했다. 새롭게 추가되는 Recovery Vector에만 투영을 적용해 이 문제를 해결했다.
+초기에는 전체 Velocity를 표면에 투영하면서 일부 Particle이 정체되는 문제가 생겼다. 이를 해결하기 위해 새로 더해지는 Recovery Vector에만 투영을 적용해 보았다.
 
-An earlier test projected the entire velocity onto the surface, causing some particles to stagnate. Applying the projection only to the recovery vector resolved that particular issue.
+An earlier test projected the entire velocity onto the surface, which caused some particles to stall. To address this, I tried applying the projection only to the recovery vector.
 
 ![Initial recovery — perspective view](./rock-deflection/images/recovery.webp)
 
