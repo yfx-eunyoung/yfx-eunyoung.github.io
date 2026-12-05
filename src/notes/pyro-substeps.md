@@ -1,7 +1,7 @@
 ---
 title: "How Substep Values Change the Results of a Pyro Simulation (Ko/En)"
 num: "001"
-date: 2026-11-22
+date: 2026-11-22T06:12:00
 topics: [PYRO, SOLVERS]
 houdini: "21.0.596"
 summary: "Comparing Pyro simulation results at Substeps 1, 2, 4, and 8 with the same initial conditions."

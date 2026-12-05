@@ -5,7 +5,7 @@ version: "v1.0"
 houdini: "21.0.596"
 license: "Free — Non-Commercial"
 download: "particle-stepping/sop_mac.Particle_Stepping_key.1.0.hdanc"
-date: 2026-11-22
+date: 2026-11-22T08:13:00
 topics: [HDA, POP, PARTICLES]
 summary: "Free non-commercial Houdini HDA that reduces particle stepping artifacts by adjusting particle distance based on velocity."
 summaryShort: "Reduce particle stepping by adjusting distance based on velocity."

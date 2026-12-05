@@ -4,7 +4,7 @@ num: "R/01"
 art: pat-c
 cover: rock-deflection/images/sdf-recovery.webp
 example: rock-deflection/YFX_Rock_Deflection_v03.hipnc
-date: 2026-12-05
+date: 2026-12-05T08:25:00
 houdini: "21.0.596"
 topics: [VEX, SDF, VELOCITY FIELD]
 summary: "Building a custom SDF-based velocity field that steers particles around rocks and recovers the flow behind them."

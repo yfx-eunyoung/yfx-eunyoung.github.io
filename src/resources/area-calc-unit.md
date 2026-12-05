@@ -5,7 +5,7 @@ version: "v1.0"
 houdini: "21.0.596"
 license: "Free — Non-Commercial"
 download: "area-calc-unit/Area_Calc_Unit.hda"
-date: 2026-12-05
+date: 2026-12-05T09:20:00
 topics: [HDA, SOP, UTILITY]
 summary: "Houdini HDA that measures the surface area of each piece and can rescale every piece to a unit area."
 summaryShort: "Measure each piece's area, or rescale all pieces to a unit area."

@@ -4,10 +4,8 @@ eleventyExcludeFromCollections: true
 ---
 {#- Homepage. Lists below are generated from src/notes, src/rnd and src/resources (newest first). -#}
 {%- macro numOf(p) -%}{{ p.data.version if p.data.kind == "resources" else p.data.num }}{%- endmacro -%}
-{%- set latest = [] -%}
-{%- for key in ["rnd", "notes", "resources"] %}{% if collections[key][0] %}{% set latest = (latest.push(collections[key][0]), latest) %}{% endif %}{% endfor -%}
-{#- newest of each section, newest first -#}
-{%- set latest = latest | newestFirst -%}
+{#- Latest updates: the three most recent posts across all sections, newest first (same-day posts sort by the time in their date) -#}
+{%- set latest = collections.posts | head(3) -%}
 {%- set boardKinds = ["notes", "rnd", "resources"] -%}
 {#- R&D card art: the post's illustrated preview (src/_includes/previews/rnd/<preview>.svg), else its pattern -#}
 {%- macro rndArt(p) -%}

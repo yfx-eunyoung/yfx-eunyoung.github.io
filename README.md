@@ -18,7 +18,7 @@ Copy an existing file and change the top block:
 ---
 title: "Drive SOP Solver motion with @TimeInc"
 num: "001"              # notes: "001", rnd: "R/01"
-date: 2026-11-18        # newest date shows first
+date: 2026-11-18        # newest shows first; add a time for same-day posts: 2026-11-18T14:30:00
 topics: [VEX, SOLVERS]
 summary: "One or two sentences for cards and search results."
 summaryShort: "Optional shorter text for mobile cards."

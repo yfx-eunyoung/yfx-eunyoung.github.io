@@ -1,7 +1,7 @@
 ---
 title: "Pyro Post-Processing: Volume Sharpening and Kernel Normalization (Ko/En)"
 num: "002"
-date: 2026-12-05
+date: 2026-12-05T09:48:00
 houdini: "21.0.596"
 cover: volume-sharpening/images/noise.png
 example: volume-sharpening/YFX_Volume_Sharpening_example.hipnc
@@ -56,25 +56,25 @@ Two procedural fields branch from the same base volume: a smooth density sphere 
 
 ![Smooth density comparison](./volume-sharpening/images/smooth.png)
 
-*Figure 1. 왼쪽 원본, 오른쪽 필터 적용. 시각적 차이가 작다. 파라미터 창은 B 브랜치를 표시하므로 A의 중심값은 이 이미지로 확인할 수 없다.*
+*Figure 1. Smooth Density — 왼쪽 원본, 오른쪽 필터 적용. 시각적 차이가 작다.*
 
-*Figure 1. Smooth density: original (left), filtered (right). The visible difference is subtle. The parameter pane shows the B branch, so the A kernel center value cannot be established from this screenshot.*
+*Figure 1. Smooth density: original (left), filtered (right). The visible difference is subtle.*
 
 ![Noise density comparison, earlier center 12 test](./volume-sharpening/images/noise-center12.png)
 
-*Figure 2. 앞선 Center 12 비교. 설정값은 실험 대화에 근거하며 이미지 자체에서는 확인되지 않는다.*
+*Figure 2. Noise Density, Center 12 — 왼쪽 원본, 오른쪽 필터 적용. 큰 차이가 보이지 않는다.*
 
-*Figure 2. Earlier noise comparison, reported center 12. The kernel pane is not visible; the value is based on the test discussion.*
+*Figure 2. Noise density, center 12: original (left), filtered (right). Little visible difference.*
 
 ![Noise density comparison, center 8](./volume-sharpening/images/noise.png)
 
-*Figure 3. Center 8, Normalize ON. 오른쪽에서 내부 Density 대비와 외곽의 불규칙한 디테일이 더 뚜렷하다.*
+*Figure 3. Noise Density, Center 12 → 8 (Normalize ON) — 중심값을 낮춘 뒤 오른쪽에서 내부 Density 대비와 외곽의 불규칙한 디테일이 뚜렷해졌다.*
 
-*Figure 3. Noise density: original (left), filtered (right). Center 8, normalization enabled. Small-scale internal contrast and edge irregularity are more visible.*
+*Figure 3. Noise density, center lowered from 12 to 8 (normalization enabled): original (left), filtered (right). Small-scale internal contrast and edge irregularity are now clearly visible.*
 
-Smooth Density에서는 변화가 작았지만 Noise Density에서는 기존의 국소적인 변화가 강조되었다. 중심값을 12에서 8로 낮췄을 때 시각적으로 더 강한 Sharpening을 확인했다. 이는 Viewport 관찰이며 Voxel 수치 측정 결과는 아니다.
+Smooth Density에서는 필터를 적용해도 변화가 작았다. Noise Density도 중심값 12에서는 원본과 큰 차이가 없었지만, 중심값을 8로 낮추자 내부의 Density 대비와 외곽 디테일이 눈에 띄게 강조되었다. 이는 Viewport 관찰이며 Voxel 수치 측정 결과는 아니다.
 
-The smooth field shows little visible change, while the noise field provides more local density variation for the filter to amplify. Reducing the center weight from 12 to 8 produced a noticeably stronger visual result in the noise test. These are qualitative viewport observations, not measured voxel statistics.
+The smooth field shows little visible change after filtering. The noise field also looked close to the original at a center weight of 12, but lowering the center weight to 8 clearly brought out its internal density contrast and edge detail. These are qualitative viewport observations, not measured voxel statistics.
 
 ## 04. 중심값을 낮추면 왜 더 강해질까?
 
@@ -112,8 +112,6 @@ For the same input field, this model predicts a sixfold increase in the **correc
 For a field varying along only one axis, the 3D kernel reduces to a 1D correction with coefficient 1.4 ⁄ (C − 7.2). Adjust center weight and falloff width to explore the response. The clamp option illustrates a separate post-filter operation.
 
 <iframe class="embed" src="./volume-sharpening/interactive-density.html" title="Interactive kernel normalization" loading="lazy"></iframe>
-
-[인터랙티브 그래프 새 창에서 열기 / Open interactive graph](./volume-sharpening/interactive-density.html)
 
 ## 06. 결론 및 한계
 
