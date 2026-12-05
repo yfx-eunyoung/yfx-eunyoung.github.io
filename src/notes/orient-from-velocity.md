@@ -1,6 +1,6 @@
 ---
 title: "Velocity-aligned orient in four lines"
-num: "003"
+num: "004"
 date: 2026-11-10
 topics: [VEX, INSTANCING]
 summary: "Build p@orient from velocity so instanced debris points where it travels, with a safe fallback for vertical motion."

@@ -54,6 +54,8 @@ On the homepage, R&D cards and Resource cards can show an illustration instead o
 
 Remove `sample: true` once a post has real content; it shows a SAMPLE chip.
 
+A smaller diagram: `<p><img class="img-sm" src="./a.png" alt=""></p>`. A display formula (no LaTeX): `<p class="formula">a = b / c</p>`. An interactive page from the post folder: `<iframe class="embed" src="./my-post/page.html"></iframe>`.
+
 Two images side by side: `<div class="img-row"><figure><img src="./a.jpg" alt=""><figcaption>Caption</figcaption></figure><figure>…</figure></div>` (stacks on phones).
 
 Write the body in normal Markdown. Code fences take a language: ` ```vex `, ` ```python `, ` ```hscript `. Images can sit next to the Markdown file: `![Wedge grid](wedge.jpg)`.

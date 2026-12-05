@@ -1,6 +1,6 @@
 ---
 title: "Drive SOP Solver motion with @TimeInc"
-num: "002"
+num: "003"
 date: 2026-11-18
 topics: [VEX, SOLVERS]
 summary: "Substeps change the per-step delta. Scale by @TimeInc and the result stays the same at any substep count."

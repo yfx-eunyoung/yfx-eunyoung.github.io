@@ -16,6 +16,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/resume.pdf": "resume.pdf" });
   // Images and downloads that live next to posts (e.g. src/rnd/lava-crust/wedge.jpg)
   eleventyConfig.addPassthroughCopy("src/**/*.{jpg,jpeg,png,gif,webp,avif,mp4,webm,hda,hdanc,hdalc,otl,hip,hipnc,hiplc,zip,vfl,py}", { mode: "html-relative" });
+  // Standalone .html pages inside a post's folder (e.g. an interactive graph shown in an <iframe>) are copied as-is, not built as site pages
+  const POST_ASSET_HTML = "src/{notes,rnd,resources}/*/**/*.html";
+  eleventyConfig.ignores.add(POST_ASSET_HTML);
+  eleventyConfig.addPassthroughCopy(POST_ASSET_HTML, { mode: "html-relative" });
 
   // Code highlighting, with a small VEX grammar on top of C
   eleventyConfig.addPlugin(syntaxHighlight, {
