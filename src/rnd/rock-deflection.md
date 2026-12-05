@@ -3,6 +3,7 @@ title: "Rock Deflection — SDF-Based Velocity Field & Flow Recovery (Ko/En)"
 num: "R/01"
 art: pat-c
 cover: rock-deflection/images/sdf-recovery.webp
+example: rock-deflection/YFX_Rock_Deflection_v03.hipnc
 date: 2026-12-05
 houdini: "21.0.596"
 topics: [VEX, SDF, VELOCITY FIELD]

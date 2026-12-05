@@ -30,6 +30,10 @@ draft: true             # optional: hides the post
 
 Resources also take `type: "HDA · SOP"`, `version: "v1.0"`, `houdini: "20.5+"`, `license` and `download` (a link, or a file path relative to the Markdown file, e.g. `my-tool/my_tool.hdanc` with the file in `src/resources/my-tool/`). Houdini files (`.hda`, `.hdanc`, `.hdalc`, `.otl`, `.hip`, `.hipnc`, `.hiplc`) and `.zip` are published as downloads.
 
+### Example file button (`example:`)
+
+`example: my-post/scene.hipnc` (path relative to the Markdown file, file placed in that folder) adds an **Example file** download button under the date/topics at the top of the post. Works for notes and R&D; resources use `download:`.
+
 ### Card image (`cover:`)
 
 The image card at the top of the post page and the post's homepage cards (latest update, mobile carousel, R&D gallery, resource card) show **the first image in the post** automatically. To pick a different one, add `cover: my-image.jpg` (path relative to the Markdown file, like in the body); `cover: false` turns it off. Posts without images fall back to `preview:` / `art`.

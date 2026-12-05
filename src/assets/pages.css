@@ -20,6 +20,10 @@
 .post-meta>div{padding:16px 28px 0 0;margin-right:28px;display:flex;flex-direction:column;gap:6px}
 .post-meta dt{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;color:var(--ink-3)}
 .post-meta dd{margin:0;font-family:var(--f-mono);font-size:13px;letter-spacing:.04em}
+/* example-file download under the post meta (front matter `example:`) */
+.post-example{margin-top:24px;align-self:flex-start;max-width:100%}
+.post-example svg,.post-example-label{flex:none;white-space:nowrap}
+.post-example-name{font-family:var(--f-mono);font-size:12px;font-weight:400;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 
 .post-art{position:relative;height:340px;border-radius:14px;border:1px solid var(--line-2);background-color:var(--surface);box-shadow:0 40px 80px -30px rgba(0,0,0,.55)}
 .post-art .chip{position:absolute;left:16px;top:16px}

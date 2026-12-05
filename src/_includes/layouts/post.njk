@@ -24,6 +24,10 @@ layout: layouts/base.njk
           <div><dt>READ</dt><dd>{{ content | readMinutes }} min</dd></div>
           {%- if houdini and kind != "resources" %}<div><dt>HOUDINI</dt><dd>{{ houdini }}</dd></div>{% endif %}
         </dl>
+        {%- if example %}
+        {%- set exName = example.split("/") | last %}
+        <a class="btn btn-sm post-example" href="{{ example | postUrl(page.url) }}" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"></path></svg><span class="post-example-label">Example file</span><span class="post-example-name">{{ exName }}</span></a>
+        {%- endif %}
       </div>
 
       {%- if kind == "resources" %}
