@@ -69,6 +69,7 @@
 .prose :not(pre)>code{font-family:var(--f-mono);font-size:.84em;padding:2px 6px;border-radius:4px;background:var(--surface-2);color:var(--ink);overflow-wrap:anywhere}
 .prose blockquote{margin:1.6em 0;padding:18px 22px;border-left:3px solid var(--ember);border-radius:0 10px 10px 0;background:var(--surface);color:var(--ink-2);font-size:17px}
 .prose blockquote p{color:inherit}
+.prose blockquote p+p{margin-top:.7em}
 .prose img,.prose video{display:block;max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
 .prose figure{margin:2em 0}
 /* two images side by side (<div class="img-row"><figure>…</figure><figure>…</figure></div>) */
