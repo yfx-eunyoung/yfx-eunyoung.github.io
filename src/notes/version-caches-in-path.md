@@ -1,6 +1,6 @@
 ---
 title: "Version caches in the path, not the filename"
-num: "003"
+num: "004"
 date: 2026-11-02
 topics: [CACHING, PIPELINE]
 summary: "Put the version in a folder so each take lives in its own directory and old versions can be removed in one go."
