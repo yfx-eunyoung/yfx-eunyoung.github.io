@@ -14,6 +14,10 @@ summaryShort: "Why a lower kernel center weight sharpens a volume more."
 
 ## 01. Motivation
 
+회사에서 Pyro 작업을 진행하던 중, 슈퍼바이저가 Post-process 단계의 Upres 방법으로 Volume Sharpening을 제안하고 관련 내용을 공유해 주었다. 이번 노트는 그 내용을 직접 테스트해 보며 정리한 기록이다.
+
+While working on a pyro shot at work, my supervisor suggested volume sharpening as a post-process upres step and shared some notes on it. This note is my write-up of testing that idea.
+
 Pyro Upres 과정에서 기존 Density 디테일을 강조하기 위해 Volume Sharpening을 활용했다. 자연스러운 경계는 가능하면 시뮬레이션 단계에서 확보하는 것이 좋다. 이번 노트에서는 실제 프로젝트 캐시 대신 절차적 Density를 이용해 필터 자체의 효과를 분리하여 살펴본다.
 
 During pyro upres, I found volume sharpening useful for refining existing density detail. Ideally, edge detail should be developed during simulation. Post-processing cannot recover turbulence that was never resolved. This note isolates the sharpening operation using procedural density fields rather than a production pyro cache.
@@ -136,4 +140,9 @@ The Houdini example file used for this test, with the smooth and noise density f
 - [SideFX — Volume Convolve 3×3×3](https://www.sidefx.com/docs/houdini/nodes/sop/volumeconvolve3.html)
 - [Wikipedia — Kernel (image processing)](https://en.wikipedia.org/wiki/Kernel_(image_processing))
 
-*Inspired by a technical discussion with fellow FX artists. Screenshots are from the personal procedural test.*
+*슈퍼바이저와의 대화에서 시작한 테스트이며, 스크린샷은 개인적으로 진행한 절차적 테스트 결과입니다.*
+
+*Inspired by a discussion with my supervisor. Screenshots are from my personal procedural test.*
+
+영문 작성은 AI의 도움을 받아 작성되었습니다.
+English translation was written with the help of AI.

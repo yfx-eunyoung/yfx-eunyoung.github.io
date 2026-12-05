@@ -100,3 +100,6 @@ When you work with pieces of very different sizes, you can read each piece's siz
 - **v1.0** — 첫 배포.
 
   Initial release.
+
+영문 작성은 AI의 도움을 받아 작성되었습니다.
+English translation was written with the help of AI.

@@ -60,3 +60,6 @@ This HDA reduces stepping by adjusting how far each particle moves, based on its
 - **v1.0** — 비상업용 첫 배포.
 
   Initial non-commercial release.
+
+영문 작성은 AI의 도움을 받아 작성되었습니다.
+English translation was written with the help of AI.

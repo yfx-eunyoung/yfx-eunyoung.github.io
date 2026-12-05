@@ -248,3 +248,6 @@ The goal was not to reproduce a physically accurate fluid simulation, but to exp
 The Houdini example file used for these tests. It includes every stage covered in this note, from `01_BASE_FLOW` to `05_FINE_RESOLUTION` and `05_COARSE_RESOLUTION`.
 
 - [`YFX_Rock_Deflection_v03.hipnc`](./rock-deflection/YFX_Rock_Deflection_v03.hipnc) — Houdini 21.0.596 (Non-Commercial)
+
+영문 작성은 AI의 도움을 받아 작성되었습니다.
+English translation was written with the help of AI.
